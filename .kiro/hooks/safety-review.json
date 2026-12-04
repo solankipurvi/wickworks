@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Safety review on safety-critical saves",
+      "trigger": "PostFileSave",
+      "description": "Re-checks safety invariants when safety, catalog, decision, or client stop code changes.",
+      "matcher": "(^|/)(shared/(safety|catalog|repair-case)\\.js|backend/decisions\\.js|frontend/api-client\\.js)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A safety-critical file changed. Check against .kiro/steering/safety-boundaries.md and report pass/fail for each: (1) hazard precedence order is unchanged (client short-circuit, then server rule, then catalog completion, then provider); (2) hazardDetected was not loosened, and every new pattern has a test in tests/decisions.test.js; (3) validateDecision still allows only stop, known CLARIFICATIONS keys, or continue to the first incomplete step, with authored text only; (4) no catalog guide text asks the user to open a casing, touch wiring or blades, reach through a guard, bypass an interlock, or run a wet/leaking appliance; (5) decodeCase still rebuilds checks from the catalog, keeps stops, and marks notes imported-unverified. Then run `npm test` and report the result. Fix any failure before finishing."
+      }
+    }
+  ]
+}

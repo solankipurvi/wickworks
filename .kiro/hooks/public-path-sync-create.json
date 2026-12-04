@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Sync public path lists on new file",
+      "trigger": "PostFileCreate",
+      "description": "When a file is created under frontend/ or shared/, prompts the agent to update all public path lists.",
+      "matcher": "(^|/)(frontend|shared)/",
+      "action": {
+        "type": "agent",
+        "prompt": "A file was created under frontend/ or shared/. If the browser must load it, update ALL of these together (see .kiro/steering/architecture.md → Public path lists): backend/server.js frontendFiles/sharedFiles (or confirm it matches the /assets/ regex); frontend/sw.js APP_SHELL, then bump CACHE_NAME; scripts/build-pages.js publicFiles (shared/ is copied whole); the package.json check script for new .js entry files; assertions in tests/server.test.js and tests/build-pages.test.js. If the file must stay private, confirm it is in none of these lists and returns 404. Then run `npm run check && npm test`."
+      }
+    }
+  ]
+}

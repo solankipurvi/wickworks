@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep spec aligned with shared/backend code",
+      "trigger": "PostFileSave",
+      "description": "After a shared/ or backend/ JS save, prompts the agent to update requirement IDs, design, and contracts if behavior changed.",
+      "matcher": "(^|/)(shared|backend)/[^/]+\\.js$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file in shared/ or backend/ was saved. Before finishing: (1) State in one line whether observable behavior changed (routes, fields, status codes, messages, validation, retry/timeout, case format, catalog content). If not, say \"no spec impact\" and stop. (2) If it changed, update .kiro/specs/repair-guide/requirements.md (affected R-IDs and the Traceability table), .kiro/specs/repair-guide/design.md (Interfaces and the Failure matrix), and .kiro/design/ux-or-api-contracts.md (route/case/storage contracts). (3) Only document what the code actually does now; cite the file. (4) Add or tick the matching task in tasks.md with the verification you ran."
+      }
+    }
+  ]
+}

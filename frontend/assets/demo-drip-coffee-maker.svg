@@ -60,7 +60,7 @@
   <path d="M228 320h90" stroke="#dbc8a4" stroke-opacity=".55" stroke-width="2"/>
   <path d="M179 335h164c7 0 12-5 12-12v-7H169v7c0 7 4 12 10 12z" fill="#27242d" stroke="#6c6266"/>
   <rect x="197" y="305" width="31" height="12" rx="3" fill="#c69d63" opacity=".9"/>
-  <text x="260" y="374" fill="#c7a46d" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" text-anchor="middle">DEMO · DRIP COFFEE MAKER</text>
+  <text x="260" y="374" fill="#c7a46d" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" text-anchor="middle">WICKWORKS · DRIP COFFEE MAKER</text>
   <path d="M96 105h38M84 118h22M402 83h27" stroke="#9e8ca9" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
   <path d="m105 82 4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#eec67e" opacity=".84"/>
   <circle cx="419" cy="236" r="3" fill="#d9b579"/>

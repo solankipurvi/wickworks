@@ -71,7 +71,7 @@
               <div class="step-panel active" id="step-appliance">
                 <div class="step-title-row">
                   <span class="step-number">01</span>
-                  <div><h3>Choose your appliance</h3><p>Wick has simple demo guides for three everyday machines.</p></div>
+                  <div><h3>Choose your appliance</h3><p>Wick has simple checks for three everyday machines.</p></div>
                 </div>
                 <div class="appliance-grid" id="appliance-grid" role="group" aria-label="Choose an appliance">
                   <button class="appliance-option" type="button" data-appliance="coffee-maker" aria-pressed="false">
@@ -103,7 +103,7 @@
                   <p id="suggestion-status" role="status"></p>
                   <ul id="suggestion-list"></ul>
                 </details>
-                <p class="scope-note">Demo profiles only—not manufacturer-verified. Choose the closest appliance type; unfamiliar or built-in models are out of scope.</p>
+                <p class="scope-note">Sample profiles are illustrative, not manufacturer-verified. Choose the closest appliance type; unfamiliar or built-in models are out of scope.</p>
                 <div class="workflow-footer">
                   <span class="privacy-note">✦ Guides are illustrative and stay on this device.</span>
                   <button class="button button-primary button-next" id="continue-appliance-button" type="button" disabled>Choose your model <span aria-hidden="true">→</span></button>
@@ -115,7 +115,7 @@
                   <span class="step-number">02</span>
                   <div><h3>Find your model</h3><p id="model-step-description">Look for a rating label on your appliance.</p></div>
                 </div>
-                <div class="model-choice"><label class="field-label" for="model-select">Choose a model</label><select id="model-select"><option value="">Select a model</option></select><div class="model-result" id="model-result" aria-live="polite" hidden></div></div><details class="manual-model-entry"><summary>Enter a different model or scan a label</summary><label class="field-label" for="model-input">Model number <span class="optional-label">— or try a demo ID</span></label>
+                <div class="model-choice"><label class="field-label" for="model-select">Choose a model</label><select id="model-select"><option value="">Select a model</option></select><div class="model-result" id="model-result" aria-live="polite" hidden></div></div><details class="manual-model-entry"><summary>Enter a different model or scan a label</summary><label class="field-label" for="model-input">Model number <span class="optional-label">— or try a sample ID</span></label>
                 <div class="model-entry">
                   <div class="input-wrap">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -133,8 +133,8 @@
                   <span class="upload-action" id="upload-action">Choose photo <span aria-hidden="true">↗</span></span>
                 </label>
                 <div class="demo-label-card" id="demo-label-card" hidden>
-                  <img src="./assets/demo-model-label.png" alt="Sample label image showing demo model CM-120">
-                  <div class="demo-label-copy"><strong>Want to try the scanner first?</strong><small>Use this fictional sample label. OCR loads on first use and needs internet.</small><a href="./assets/demo-model-label.png" download="fix-it-seance-demo-label.png">Download sample label ↗</a></div>
+                  <img src="./assets/demo-model-label.png" alt="Fictional sample label showing model CM-120">
+                  <div class="demo-label-copy"><strong>Try the scanner with a sample label</strong><small>This fictional label is for practice. OCR loads on first use and needs internet.</small><a href="./assets/demo-model-label.png" download="wickworks-sample-label.png">Download sample label ↗</a></div>
                   <button class="button button-secondary" id="try-demo-label" type="button">Scan sample</button>
                 </div>
                 </details>
@@ -230,7 +230,7 @@
                 <div class="mini-log-list" id="mini-log-list"></div>
                 <button class="text-link-button" type="button" data-screen="saved">See your repair log <span aria-hidden="true">→</span></button>
               </section>
-              <div class="sample-disclaimer"><span>✦</span> Demo models and guides are illustrative—not manufacturer-verified. Always confirm with your exact model’s official manual.</div>
+              <div class="sample-disclaimer"><span>✦</span> Sample models and checks are illustrative—not manufacturer-verified. Always confirm with your exact model’s official manual.</div>
             </aside>
           </div>
         </section>
@@ -244,9 +244,9 @@
         <section class="view secondary-view" id="screen-about" aria-labelledby="about-title" hidden>
           <div class="simple-page-header"><div class="eyebrow"><span class="eyebrow-star">✳</span> THOUGHTFUL REPAIR, NO SPOOKY SURPRISES</div><h1 id="about-title">Repair should feel<br><span>less mysterious.</span></h1><p>WickWorks is a safety-first digital repair-bot guide for three small household appliance types. It is not a substitute for a qualified technician or your manufacturer’s guidance.</p></div>
           <div class="about-grid">
-            <article class="about-card"><span class="about-number">00</span><h2>Three demo types</h2><p>Drip coffee makers, table fans, and countertop blenders. Each profile is fictional; built-in, commercial, and unlisted appliance types are out of scope.</p></article>
+            <article class="about-card"><span class="about-number">00</span><h2>Three appliance types</h2><p>Drip coffee makers, table fans, and countertop blenders. The sample profiles are fictional; built-in, commercial, and unlisted appliance types are out of scope.</p></article>
             <article class="about-card"><span class="about-number">01</span><h2>Small steps first</h2><p>We start with routine, external checks. We don’t guide you through opening an appliance or working on electrical parts.</p></article>
-            <article class="about-card"><span class="about-number">02</span><h2>Sources matter</h2><p>The demo guides are illustrative workflows, not manufacturer instructions. Use the official manual for your exact model before acting.</p></article>
+            <article class="about-card"><span class="about-number">02</span><h2>Check the source</h2><p>These checks are illustrative workflows, not manufacturer instructions. Use the official manual for your exact model before acting.</p></article>
             <article class="about-card"><span class="about-number">03</span><h2>A virtual repair bot</h2><p>Wick is an interactive software guide. It does not connect to, control, or physically repair appliances.</p></article>
             <article class="about-card"><span class="about-number">05</span><h2>One repair case</h2><p>A label scan, your observations, cloud reasoning, and local safety checks come together in one case. Export it for another device or download a summary for a technician. Each decision keeps its source; imported notes remain unverified.</p></article>
             <article class="about-card"><span class="about-number">04</span><h2>Your data stays yours</h2><p>Repair plans are stored in this browser. Label photos are processed locally and are not sent to a WickWorks server.</p></article>
@@ -254,7 +254,7 @@
           <div class="about-safety"><span class="safety-icon">!</span><p><strong>Stop if something seems unsafe.</strong> Smoke, sparks, a damaged cord, burning smells, or a persistent leak are reasons to stop using the appliance and seek qualified help. Don’t touch exposed wiring or open the casing.</p></div>
         </section>
       </main>
-      <footer class="site-footer"><span>WickWorks <span class="footer-separator">✳</span> Make room for a second life.</span><span>Demo project · No repairs are guaranteed</span></footer>
+      <footer class="site-footer"><span>WickWorks <span class="footer-separator">✳</span> Make room for a second life.</span><span>Illustrative guidance · No repairs are guaranteed</span></footer>
     </div>
     <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
     <script type="module" src="./app.js"></script>

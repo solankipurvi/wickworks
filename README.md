@@ -1,48 +1,72 @@
 # WickWorks
 
-**Live app:** https://wickworks.onrender.com · **Health check:** https://wickworks.onrender.com/healthz
+**Live app:** [wickworks.onrender.com](https://wickworks.onrender.com) · **Health endpoint:** [wickworks.onrender.com/healthz](https://wickworks.onrender.com/healthz)
 
-A safety-first repair workflow that connects appliance-label recognition, cloud observation interpretation, local safety rules, offline checks, and technician handoff in one portable repair case.
+WickWorks helps people work through a few cautious external checks for a small household appliance, record what they observed, and prepare a summary for a technician. Wick is a virtual guide. The app does not connect to, sense, control, or physically repair appliances.
 
-Built for the **Kiroween 2026 Frankenstein category**. Wick is a virtual assistant: it does not sense, connect to, control, or physically repair appliances.
+The catalog contains fictional profiles for drip coffee makers, table fans, and countertop blenders. Those profiles and checks are illustrative and are not verified against a manufacturer’s instructions. Unknown models do not receive guessed repair steps.
 
-## Run locally
+## Contents
 
-Requires **Node.js 20 or newer**. No npm dependencies or installation step are needed.
+- [How the system fits together](#how-the-system-fits-together)
+- [What a user does](#what-a-user-does)
+- [Safety and AI boundaries](#safety-and-ai-boundaries)
+- [Data, privacy, and offline use](#data-privacy-and-offline-use)
+- [Run locally](#run-locally)
+- [Validate changes](#validate-changes)
+- [Deploy on Render](#deploy-on-render)
+- [Repository layout](#repository-layout)
+- [Kiro project files](#kiro-project-files)
+- [Known limits](#known-limits)
 
-```sh
-npm start
+## How the system fits together
+
+```mermaid
+flowchart LR
+  subgraph Browser[User's browser]
+    UI[frontend/app.js<br/>workflow and Wick UI]
+    API[frontend/api-client.js<br/>local hazard check]
+    SW[frontend/sw.js<br/>app shell cache]
+    Shared[shared modules<br/>catalog · safety · repair case]
+    Store[(localStorage<br/>history · links · suggestions)]
+    OCR[Tesseract.js<br/>loaded from jsDelivr]
+    UI --> API
+    UI --> Shared
+    API --> Shared
+    UI <--> Store
+    SW -. caches public app files .-> UI
+    UI -. optional label scan .-> OCR
+  end
+
+  subgraph Render[Render Node Web Service]
+    Server[backend/server.js<br/>static allowlist · API · CORS · request budget]
+    Decisions[backend/decisions.js<br/>provider call · decision validation]
+    Secret[(GROQ_API_KEY<br/>Render environment)]
+    Server --> Decisions
+    Secret -. server only .-> Server
+  end
+
+  Groq[Groq API<br/>structured action selection]
+  API -- "same-origin HTTPS requests" --> Server
+  Decisions -- "approved context + strict JSON schema" --> Groq
+  Groq -- "continue · clarify · stop" --> Decisions
+  Decisions -- "validated action and authored text" --> API
 ```
 
-Open **http://localhost:4173**. To use another port:
+The browser and server share the same catalog and safety modules. The browser checks hazards before sending a decision request; the server checks again before any provider call. Groq receives only the selected fictional profile, approved checks, progress, and recent observations. The server validates the response and maps it back to authored catalog text before the browser displays it.
 
-```sh
-PORT=4174 npm start
-```
+The server exposes only the app files, the three shared browser modules, and images through an explicit allowlist. Backend source, `.env`, tests, and `.kiro/` artifacts are not public routes. Render runs the browser app and API on one origin, so the deployed frontend uses same-origin requests.
 
-### Optional Groq configuration
+## What a user does
 
-Create a local `.env` file from the example if you do not already have one:
+1. Choose a drip coffee maker, table fan, or countertop blender.
+2. Select one of the listed fictional model profiles, enter a model ID, or scan a label. OCR text must be checked by the user.
+3. Pick a symptom and follow the listed external checks one at a time.
+4. Optionally describe an observation. Wick can select the next authored check, ask one predefined clarification, or stop.
+5. Record the outcome and save the case in local repair history.
+6. Download a technician summary or a versioned JSON case. The JSON can be imported in another browser; imported notes are marked unverified and check instructions are rebuilt from the catalog.
 
-```sh
-cp .env.example .env
-```
-
-Set `GROQ_API_KEY` to your own Groq API key and restart the server. Do not overwrite an existing configured `.env`. Secrets are ignored by Git and must stay out of browser code, recordings, and public repositories. For hosted environments, configure the secret through your hosting provider.
-
-The provider is **Groq**, not xAI Grok. Without a key, authored checks remain available but cloud decisions do not.
-
-## Use the app
-
-1. Choose a coffee maker, table fan, or countertop blender.
-2. Select a model, type its ID, or optionally scan a label. Verify scanned text before continuing.
-3. Choose the symptom and start troubleshooting.
-4. Work through the external checks. Confirming a check advances locally without calling Groq.
-5. In **What do you notice?**, submit an observation to request an AI decision: continue with the next approved check, ask a predefined clarification, or stop.
-6. Record whether the issue is fixed, still happening, or unsafe. Save the case to **Repair history**.
-7. Download a technician summary or export the JSON case. Import a case through **Repair history → Import repair case** to continue in another browser.
-
-### Supported fictional profiles
+### Fictional profiles
 
 | Appliance | Model IDs |
 | --- | --- |
@@ -50,88 +74,114 @@ The provider is **Groq**, not xAI Grok. Without a key, authored checks remain av
 | Table fan | TF-210, TF-310, TF-520 |
 | Countertop blender | BL-100, BL-220, BL-350 |
 
-All profiles and checks are illustrative, not manufacturer-verified instructions. Unknown models do not unlock guessed repairs. Built-in, commercial, espresso, pod, and unlisted appliance types are out of scope.
+Models are scoped to their appliance type. An unknown or mismatched model does not unlock repair guidance. Built-in, commercial, espresso, pod, and other unlisted appliances are out of scope.
 
 ## Safety and AI boundaries
 
-- Never open casings, handle wiring, perform internal repairs, reach through fan guards, touch blender blades, or bypass interlocks.
-- Stop for hazards or uncertainty. Unplug only if safe and seek qualified help.
-- Groq receives the selected profile, approved checks, recorded progress, and recent observations. Its structured decision is validated by the server; it cannot introduce new repair instructions in the workflow.
-- Local rules stop common hazard reports before a provider call. The detector is conservative and is not a comprehensive safety classifier.
-- Invalid, truncated, or out-of-flow responses are rejected. Network and transient provider failures retry once with a 12-second timeout per attempt; rate limits do not automatically retry.
-- Separate optional chat provides fallible explanations. Always confirm actions against the exact appliance's official manual.
-- Imported notes are unverified. Check titles are rebuilt from the catalog, and recorded stop outcomes are preserved. Exported cases are records, not certified diagnoses.
+- Guidance is limited to low-risk external checks. The app never instructs users to open a casing, work on wiring, perform internal repairs, reach through a fan guard, touch blender blades, or bypass an interlock.
+- Stop using an appliance if there is smoke, sparking, a burning smell, a damaged cord, water near electrical parts, or uncertainty. Unplug only if safe and seek qualified help.
+- The local hazard rule runs before the network request, and the server repeats the check before contacting Groq. A stop is preserved in the repair record.
+- Groq may return only a structured decision: continue with the next incomplete authored check, ask a predefined clarification, or stop. The server rejects malformed, truncated, skipped, or otherwise unapproved responses.
+- Confirm all advice against the official manual for the exact appliance. Wick is not a diagnostic device, a certified technician, or an emergency service.
 
-## Privacy, offline behavior, and external services
+## Data, privacy, and offline use
 
-| Feature | Data and network behavior |
+| Feature | Behavior |
 | --- | --- |
-| Repair history and manual links | Stored in this browser's localStorage; not automatically synced |
-| Label OCR | Optional Tesseract.js downloaded from jsDelivr; image processing occurs in the browser; first-use library/language downloads require internet |
-| Groq decisions/chat | Questions and relevant catalog context are sent through the Node server to Groq; avoid personal information |
-| Offline checks | Public app shell and catalog are cached after an online visit; cloud decisions and external searches require internet |
-| Case/summary exports | Files download to the user's device; nothing is automatically sent to a technician; label photos are not included |
-| Appliance suggestions | Saved locally, with download/removal controls; not automatically sent to the team |
-| Manual/resource search | Opens external searches; saved HTTPS links and repair providers are not verified by the app |
+| Repair history, manual links, suggestions | Stored in the current browser’s `localStorage`; not synced to a server |
+| Label scan | Optional Tesseract.js and language data load from jsDelivr; image processing runs in the browser |
+| Groq decision or chat | The current question and limited workflow context go through the Node service to Groq; do not enter personal information |
+| Offline app shell | The service worker caches public interface files and shared catalog/safety code after an online visit |
+| Cloud and external links | Groq, OCR’s first-use downloads, manual searches, and repair-resource searches need an internet connection |
+| Exports | Downloaded to the user’s device; photos and API credentials are not included |
 
-Provider availability and account quotas vary. Consult [Groq models](https://console.groq.com/docs/models), [rate limits](https://console.groq.com/docs/rate-limits), and [structured outputs](https://console.groq.com/docs/structured-outputs).
+The app does not automatically send repair cases or appliance suggestions to the project team. Search results, saved manual links, and repair providers are not verified by WickWorks.
 
-## Tests
+## Run locally
+
+Requires **Node.js 20 or newer**. No npm packages are required.
 
 ```sh
-npm test
-node --check frontend/app.js
-node --check backend/server.js
+npm start
 ```
 
-The test suite covers category-scoped lookup, safety guidance, validated decisions, provider failure handling, and portable-case imports. It does not certify physical appliance safety.
+Open [http://localhost:4173](http://localhost:4173). The server uses the Render-provided `PORT` when present; locally it defaults to `4173`.
 
-Before recording or deploying, rehearse:
+To enable Groq locally, copy `.env.example` to `.env`, set `GROQ_API_KEY`, and restart the server. Do not overwrite an existing configured `.env`. The server loads this file only outside production. The provider is **Groq**, not xAI Grok. Without a key, local checks and safety stops remain available, but cloud decisions are unavailable.
 
-- All three appliance flows, an unknown model, and a model from the wrong category.
-- A safe observation, a hazard observation, and an unavailable provider.
-- Pause/resume, three completed checks, safety disclosure expansion, and footer separation.
-- Save, update, reload, reopen, export, import into a fresh browser, and delete.
-- Offline reload after an online visit, mobile layout, and keyboard focus.
-- Private URLs such as `/.env`, `/backend/server.js`, and `/.kiro/steering/product.md` return 404.
+## Validate changes
 
-## Architecture
+```sh
+npm run check
+npm test
+```
 
-| File | Responsibility |
+The tests cover model scoping, authored guide constraints, decision validation, provider retry and malformed-response handling, case import validation, the public-file boundary, `/healthz`, and Render-style startup/shutdown. They do not certify physical appliance safety or replace first-time-user testing.
+
+## Deploy on Render
+
+The repository includes [`render.yaml`](render.yaml) for a Node Web Service. It serves the frontend and API from the same HTTPS origin.
+
+1. Connect the repository `solankipurvi/wickworks` to Render as a Blueprint.
+2. Review the service name, Virginia region, and plan before creating it.
+3. Set `GROQ_API_KEY` as a Render secret; the key is intentionally absent from `render.yaml` and source control.
+4. Deploy. The build runs `npm run check && npm test`; the start command is `npm start`.
+5. Verify the service at `/healthz`. That endpoint returns `200` for both `GET` and `HEAD`, does not call Groq, and does not reveal whether the key is configured.
+
+Render supplies `PORT`; the Node server binds to `0.0.0.0`. Set `NODE_ENV=production` in the hosting environment. Local `.env` files are not loaded in production. Browser history from localhost is separate from history saved at the Render origin.
+
+`render.yaml` uses Render’s `virginia` region identifier and the free plan. Review the current plan limits in Render before a timed presentation; free services may sleep and take time to wake. The server’s in-memory limit of two active AI requests and ten requests per minute is per process, resets on restart, and is not authentication or durable abuse protection.
+
+## Repository layout
+
+```text
+frontend/          Browser interface, PWA files, and artwork
+backend/           Node HTTP server and Groq decision handling
+shared/            Catalog, safety rules, and repair-case format
+tests/             Node built-in test suites
+scripts/           Optional public-only static build utility
+.kiro/             Product steering, specs, design notes, and hooks
+render.yaml        Render Web Service configuration
+```
+
+### Request and decision flow
+
+| Stage | Work performed | Trust boundary |
+| --- | --- | --- |
+| Observation entered | Browser checks common hazards locally | No request is made for locally detected hazards |
+| Request accepted | Server validates appliance, model, symptom, progress, origin, size, and request budget | User input is untrusted |
+| AI interpretation | Groq receives the allowed profile, guide, completed indices, recent notes, and current observation | Provider output is untrusted structured data |
+| Decision validated | `backend/decisions.js` restricts output to the next authored check, a predefined clarification, or a stop | No generated repair instructions enter the guide |
+| Case saved/exported | Browser saves locally; exports contain profile IDs, progress, notes, and outcome | Records are not certified diagnoses; imported notes are unverified |
+
+### HTTP endpoints
+
+| Method and path | Purpose |
 | --- | --- |
-| `frontend/` | HTML, CSS, browser workflow, PWA files, and artwork |
-| `backend/` | Node HTTP server and Groq decision validation |
-| `shared/` | Catalog, safety rules, and repair-case format used by both sides |
-| `scripts/` | Optional static build utility |
-| `tests/` | Node test suites |
-| `frontend/assets/` | Appliance/Wick artwork and sample labels |
-| `.kiro/` | Project steering, requirements, design, and tasks |
+| `GET /healthz`, `HEAD /healthz` | Headless service availability check for UptimeRobot or Render |
+| `GET /api/models` | Return the supported active Groq model choices when configured |
+| `POST /api/decision` | Interpret an observation as a bounded workflow action |
+| `POST /api/ask-wick` | Optional explanation chat; answers are fallible and do not change guide steps |
+| `GET /` and allowlisted static paths | Serve the browser app, shared modules, PWA shell, and artwork |
 
-The server limits AI work to two concurrent requests and ten requests per minute per process. These memory-based limits reset on restart and do not replace authentication, durable quotas, monitoring, or deployment hardening for unrestricted public traffic.
+## Kiro project files
 
-Keep `.kiro/` in the public source repository. Describe actual Kiro usage accurately: artifact files alone do not establish session evidence. Real first-time-user testing, the final video, public repository, and deployment must be completed and verified by the entrant; do not infer completion from this documentation. Category acceptance and prizes are not guaranteed.
+- `.kiro/steering/` defines product, architecture, safety, coding, and stack constraints.
+- `.kiro/specs/repair-guide/` holds the workflow requirements, design, traceability, and unfinished tasks.
+- `.kiro/design/` contains the architecture diagram, API/UX contracts, and a Kiro usage evidence template.
+- `.kiro/hooks/` contains local automation for checks, secret protection, safety review, and keeping the spec aligned with source changes.
 
-## License and assets
+The usage log is intentionally a template. Kiro files in the repository are not evidence by themselves that a particular Kiro feature was used; record only real sessions and verifiable outcomes there.
 
-Source is provided under the [MIT License](LICENSE). Appliance and Wick illustrations and the sample label are project assets, not photos of actual manufacturer products. Editable SVGs and sample PNGs are retained for the app and recording. Third-party services and downloaded libraries remain subject to their respective terms.
+## Known limits
 
-## Deploy the complete app on Render
+- The profiles and checks are fictional and are not based on verified manufacturer manuals.
+- The hazard detector is a conservative text rule, not a complete safety classifier.
+- Browser storage is per browser and origin; there is no account, cloud sync, or server-side repair history.
+- OCR depends on a third-party CDN and language downloads.
+- The process-local request budget does not provide durable rate limiting, authentication, monitoring, or protection against unrestricted public traffic.
+- A successful app health check does not guarantee Groq availability or quota.
 
-Render **Web Service** hosting runs the UI and Groq API together at one HTTPS origin. Keep `frontend/runtime-config.js` configured for the same origin and use the repository root as the service root.
+## License
 
-`render.yaml` defines a Node web service in **Virginia** (`region: virginia`), Render's region identifier for this location, rather than the AWS identifier `us-east-1`. Region is selected when creating the service. The template uses the free plan; review the plan and limits in your account before provisioning.
-
-1. Push the repository changes to GitHub.
-2. In Render, choose **New → Blueprint** and connect `solankipurvi/wickworks`.
-3. Review the `wickworks` Web Service, Virginia region, and selected plan.
-4. Enter `GROQ_API_KEY` in Render's secret prompt. It is not included in `render.yaml`.
-5. Deploy. The build runs `npm run check && npm test`; start command is `npm start`.
-6. Verify `/healthz`, then rehearse model selection, observations, local stop, save/reopen, and downloads at the assigned Render URL.
-
-For manual Web Service setup, use the same region, Node 22, commands, and `/healthz` health-check path. Render supplies `PORT`; the server binds `0.0.0.0` and uses that port. Set `NODE_ENV=production` and the Groq secret. In production, local `.env` files are not loaded. Browser storage remains local to each visitor and origin, so local-development repair history does not automatically appear on the Render URL.
-
-The health check does not call Groq or reveal credential status. SIGTERM handling allows active connections to finish during instance replacement, with a bounded shutdown timeout. Live AI still depends on provider quotas. Review Render's free-service idle/cold-start limits before a timed demo; paid plans incur charges and are not selected automatically here.
-
-For API-assisted deployment, keep a Render management key in an ignored local file such as `.env.render.local` as `RENDER_API_KEY`, never in chat or tracked source. A Render management key and the runtime Groq key are separate credentials. Configuration readiness does not mean a service has been provisioned.
-
-Render references: [web services](https://render.com/docs/web-services), [Blueprint specification](https://render.com/docs/blueprint-spec).
+Source is provided under the [MIT License](LICENSE). Appliance artwork and sample labels are illustrative project assets, not photographs or labels from actual manufacturer products. Third-party services and downloaded libraries remain subject to their respective terms.

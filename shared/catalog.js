@@ -29,15 +29,15 @@ export const APPLIANCES = [
 ];
 
 export const DEVICES = [
-  { id: "cm-120", applianceId: "coffee-maker", model: "CM-120", name: "Demo Drip 120", kind: "12-cup drip coffee maker", icon: "☕", demo: true },
-  { id: "cm-240", applianceId: "coffee-maker", model: "CM-240", name: "Demo Drip Compact", kind: "compact drip coffee maker", icon: "☕", demo: true },
-  { id: "cm-500", applianceId: "coffee-maker", model: "CM-500", name: "Demo Drip Daily", kind: "programmable drip coffee maker", icon: "☕", demo: true },
-  { id: "tf-210", applianceId: "desk-fan", model: "TF-210", name: "Demo Air Table", kind: "three-speed table fan", icon: "✺", demo: true },
-  { id: "tf-310", applianceId: "desk-fan", model: "TF-310", name: "Demo Air Quiet", kind: "oscillating table fan", icon: "✺", demo: true },
-  { id: "tf-520", applianceId: "desk-fan", model: "TF-520", name: "Demo Air Compact", kind: "compact table fan", icon: "✺", demo: true },
-  { id: "bl-100", applianceId: "blender", model: "BL-100", name: "Demo Blend One", kind: "countertop blender", icon: "◈", demo: true },
-  { id: "bl-220", applianceId: "blender", model: "BL-220", name: "Demo Blend Plus", kind: "multi-speed countertop blender", icon: "◈", demo: true },
-  { id: "bl-350", applianceId: "blender", model: "BL-350", name: "Demo Blend Compact", kind: "compact countertop blender", icon: "◈", demo: true }
+  { id: "cm-120", applianceId: "coffee-maker", model: "CM-120", name: "Drip 120", kind: "12-cup drip coffee maker", icon: "☕" },
+  { id: "cm-240", applianceId: "coffee-maker", model: "CM-240", name: "Drip Compact", kind: "compact drip coffee maker", icon: "☕" },
+  { id: "cm-500", applianceId: "coffee-maker", model: "CM-500", name: "Drip Daily", kind: "programmable drip coffee maker", icon: "☕" },
+  { id: "tf-210", applianceId: "desk-fan", model: "TF-210", name: "Air Table", kind: "three-speed table fan", icon: "✺" },
+  { id: "tf-310", applianceId: "desk-fan", model: "TF-310", name: "Air Quiet", kind: "oscillating table fan", icon: "✺" },
+  { id: "tf-520", applianceId: "desk-fan", model: "TF-520", name: "Air Compact", kind: "compact table fan", icon: "✺" },
+  { id: "bl-100", applianceId: "blender", model: "BL-100", name: "Blend One", kind: "countertop blender", icon: "◈" },
+  { id: "bl-220", applianceId: "blender", model: "BL-220", name: "Blend Plus", kind: "multi-speed countertop blender", icon: "◈" },
+  { id: "bl-350", applianceId: "blender", model: "BL-350", name: "Blend Compact", kind: "compact countertop blender", icon: "◈" }
 ];
 
 // Fictional profile traits only; never electrical ratings or manufacturer claims.
@@ -84,7 +84,7 @@ const GENERAL_GUIDE = {
   intro: "We don’t have a verified guide for every symptom. Here are safe next steps without guessing at a repair.",
   steps: [
     { title: "Check for immediate warning signs", detail: "Stop using the appliance if you see smoke, sparks, a damaged cord, a burning smell, or water around electrical parts.", check: "Is there any sign that makes continued use unsafe?", source: "Safety-first guidance." },
-    { title: "Find the exact model’s official manual", detail: "Use the manufacturer’s support page or search for the exact model number. Follow only instructions that match your model.", check: "Have you found the official manual for your exact model?", source: "The demo catalog does not contain manufacturer manuals." },
+    { title: "Find the exact model’s official manual", detail: "Use the manufacturer’s support page or search for the exact model number. Follow only instructions that match your model.", check: "Have you found the official manual for your exact model?", source: "This catalog does not contain manufacturer manuals." },
     { title: "Ask a qualified repair professional", detail: "If the problem involves internal parts, electrical components, or anything you are unsure about, leave the appliance unplugged and seek qualified help.", check: "Would a technician be the safer next step?", source: "When in doubt, do not dismantle the appliance." }
   ],
   stop: "This app cannot diagnose unknown faults. Do not open the appliance or try internal electrical repairs."

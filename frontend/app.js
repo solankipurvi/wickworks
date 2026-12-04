@@ -107,11 +107,11 @@ function identifyModel(rawValue, source = "Typed model") {
   const body = document.createElement("div");
   body.className = "result-copy";
   const title = document.createElement("strong");
-  title.textContent = device ? `${device.name} · ${device.model}` : "Not in our demo catalog yet";
+  title.textContent = device ? `${device.name} · ${device.model}` : "Not in our sample catalog yet";
   const detail = document.createElement("span");
   detail.textContent = device
-    ? `${device.kind} · ${device.specifications.join(" · ")} · Fictional profile`
-    : `We won’t guess. Try a ${findAppliance(state.applianceId)?.shortName.toLowerCase()} demo ID, or search for your official manual below.`;
+    ? `${device.kind} · ${device.specifications.join(" · ")} · Illustrative profile`
+    : `We won’t guess. Try a supported ${findAppliance(state.applianceId)?.shortName.toLowerCase()} model, or search for your official manual below.`;
   body.append(title, detail);
   modelResult.append(icon, body);
   if (!device) {
@@ -186,7 +186,7 @@ function renderModelHints() {
     hint.textContent = "Choose an appliance type first.";
     return;
   }
-  hint.append(document.createTextNode("Fictional demo model IDs: "));
+  hint.append(document.createTextNode("Sample model IDs: "));
   appliance.models.forEach((model, index) => {
     const button = document.createElement("button");
     button.className = "text-button";
@@ -342,7 +342,7 @@ function localWickExplanation(question, guide) {
     .sort((a, b) => b.score - a.score);
   const selected = ranked[0]?.score ? [ranked[0].step] : checks;
   const explanation = selected.map((step) => `• ${step.title}: ${step.detail}`).join("\n");
-  return `Here are the relevant checks from this demo guide:\n\n${explanation}\n\nFollow only the listed check if it feels safe. Stop if you notice a hazard or are unsure; seek qualified help. `;
+  return `Here are the relevant checks from this guide:\n\n${explanation}\n\nFollow only the listed check if it feels safe. Stop if you notice a hazard or are unsure; seek qualified help. `;
 }
 
 async function askWick(event) {
@@ -515,7 +515,7 @@ function renderSourcePanel() {
   panel.replaceChildren();
   const heading = document.createElement("div");
   heading.className = "source-heading";
-  heading.innerHTML = '<span class="source-mark">↗</span><div><strong>Check your official manual</strong><small>These demo steps are illustrative, not manufacturer instructions.</small></div>';
+  heading.innerHTML = '<span class="source-mark">↗</span><div><strong>Check your official manual</strong><small>These steps are illustrative, not manufacturer instructions.</small></div>';
   const actions = document.createElement("div");
   actions.className = "source-actions";
   const search = document.createElement("a");
@@ -601,7 +601,7 @@ function createPlan() {
 function savePlan() {
   const plan = createPlan();
   if (!plan) {
-    showToast("Choose an appliance, identify a demo model, and select a symptom first.", "error");
+    showToast("Choose an appliance, identify a supported model, and select a symptom first.", "error");
     return;
   }
   const existingIndex = state.plans.findIndex((existing) => existing.deviceId === plan.deviceId && existing.symptomId === plan.symptomId && existing.outcome === "In progress");
@@ -787,7 +787,7 @@ async function scanDemoLabel() {
     const response = await fetch("./assets/demo-model-label.png");
     if (!response.ok) throw new Error("Could not load the sample label image.");
     const image = await response.blob();
-    const file = new File([image], "fix-it-seance-demo-label.png", { type: image.type || "image/png" });
+    const file = new File([image], "wickworks-sample-label.png", { type: image.type || "image/png" });
     await scanLabel(file);
   } catch (error) {
     showToast(error.message || "Could not open the sample label.", "error");

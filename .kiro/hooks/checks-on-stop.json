@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run checks and tests on agent stop",
+      "trigger": "Stop",
+      "description": "Runs the same gate as Render's build (npm run check && npm test). On failure exits 1 with the tail of the output so the agent keeps working; silent on success.",
+      "action": {
+        "type": "command",
+        "command": "out=$( (npm run check --silent && npm test --silent) 2>&1 ) || { printf '%s\\n' \"$out\" | tail -n 40 >&2; exit 1; }",
+        "timeout": 180
+      }
+    }
+  ]
+}

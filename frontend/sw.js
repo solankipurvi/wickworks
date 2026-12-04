@@ -1,4 +1,4 @@
-const CACHE_NAME = "wickworks-v15";
+const CACHE_NAME = "wickworks-v16";
 const SCOPE = new URL("./", self.location.href);
 const APP_SHELL = [
   "./",

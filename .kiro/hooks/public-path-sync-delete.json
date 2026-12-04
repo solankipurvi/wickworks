@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Sync public path lists on deleted file",
+      "trigger": "PostFileDelete",
+      "description": "When a file under frontend/ or shared/ is deleted, prompts the agent to remove it from all path lists.",
+      "matcher": "(^|/)(frontend|shared)/",
+      "action": {
+        "type": "agent",
+        "prompt": "A file under frontend/ or shared/ was deleted. Remove every reference to it from backend/server.js (frontendFiles/sharedFiles), frontend/sw.js APP_SHELL (then bump CACHE_NAME; cache.addAll fails as a whole if any entry is missing), scripts/build-pages.js publicFiles, the package.json check script, imports in frontend/ and tests/, and tests/server.test.js / tests/build-pages.test.js. Then run `npm run check && npm test`."
+      }
+    }
+  ]
+}
