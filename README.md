@@ -1,5 +1,7 @@
 # WickWorks
 
+**Live app:** https://wickworks.onrender.com · **Health check:** https://wickworks.onrender.com/healthz
+
 A safety-first repair workflow that connects appliance-label recognition, cloud observation interpretation, local safety rules, offline checks, and technician handoff in one portable repair case.
 
 Built for the **Kiroween 2026 Frankenstein category**. Wick is a virtual assistant: it does not sense, connect to, control, or physically repair appliances.
@@ -138,7 +140,7 @@ npm run build
 The generated `dist/` contains only public app files. Never upload the full working directory or `.env` as a Pages artifact. `dist/` is ignored by Git and rebuilt by CI.
 
 1. In GitHub repository **Settings → Pages**, select **GitHub Actions** as the publishing source.
-2. Commit and push these changes to `main`. `.github/workflows/pages.yml` runs checks/tests, builds, and deploys `dist/`.
+2. Commit and push these changes to `main`. `.github/workflows/pages.yml` runs checks/tests and builds on push. If choosing Pages instead of Render, run it manually from the Actions tab to deploy `dist/` after enabling Pages.
 3. The expected project URL is `https://solankipurvi.github.io/wickworks/`; confirm the actual URL in the deployment output. Adding the workflow does not itself mean the site has been published.
 
 ### Keep cloud AI enabled
