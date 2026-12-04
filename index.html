@@ -6,14 +6,14 @@
     <meta name="theme-color" content="#11111a">
     <meta name="description" content="A calm, safety-first interactive repair-bot guide for coffee makers, table fans, and blenders.">
     <title>WickWorks — Repair, not replace</title>
-    <link rel="icon" href="/assets/lantern.svg" type="image/svg+xml">
-    <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="./assets/lantern.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="/" aria-label="WickWorks home">
+        <a class="brand" href="./" aria-label="WickWorks home">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none">
               <path d="M11 5.5h10M13 5.5V9l-5 5.1v10.4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V14.1L19 9V5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -51,7 +51,7 @@
             <div class="hero-art" aria-hidden="true">
               <div class="orb orb-one"></div><div class="orb orb-two"></div>
               <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-              <img class="demo-maker-image" id="hero-appliance-image" src="/assets/demo-drip-coffee-maker.svg" alt="">
+              <img class="demo-maker-image" id="hero-appliance-image" src="./assets/demo-drip-coffee-maker.svg" alt="">
               <span class="spark spark-a">✦</span><span class="spark spark-b">✳</span><span class="spark spark-c">✧</span>
               <span class="art-caption">a second life, one small fix at a time</span>
             </div>
@@ -75,17 +75,17 @@
                 </div>
                 <div class="appliance-grid" id="appliance-grid" role="group" aria-label="Choose an appliance">
                   <button class="appliance-option" type="button" data-appliance="coffee-maker" aria-pressed="false">
-                    <span class="appliance-option-image"><img src="/assets/demo-drip-coffee-maker.svg" alt=""></span>
+                    <span class="appliance-option-image"><img src="./assets/demo-drip-coffee-maker.svg" alt=""></span>
                     <span class="appliance-option-copy"><strong>Drip coffee maker</strong><small>Reservoir · basket · carafe</small></span>
                     <span class="appliance-option-check" aria-hidden="true">✓</span>
                   </button>
                   <button class="appliance-option" type="button" data-appliance="desk-fan" aria-pressed="false">
-                    <span class="appliance-option-image"><img src="/assets/demo-table-fan.svg" alt=""></span>
+                    <span class="appliance-option-image"><img src="./assets/demo-table-fan.svg" alt=""></span>
                     <span class="appliance-option-copy"><strong>Table fan</strong><small>Portable household fan</small></span>
                     <span class="appliance-option-check" aria-hidden="true">✓</span>
                   </button>
                   <button class="appliance-option" type="button" data-appliance="blender" aria-pressed="false">
-                    <span class="appliance-option-image"><img src="/assets/demo-blender.svg" alt=""></span>
+                    <span class="appliance-option-image"><img src="./assets/demo-blender.svg" alt=""></span>
                     <span class="appliance-option-copy"><strong>Countertop blender</strong><small>Removable jar and lid</small></span>
                     <span class="appliance-option-check" aria-hidden="true">✓</span>
                   </button>
@@ -133,8 +133,8 @@
                   <span class="upload-action" id="upload-action">Choose photo <span aria-hidden="true">↗</span></span>
                 </label>
                 <div class="demo-label-card" id="demo-label-card" hidden>
-                  <img src="/assets/demo-model-label.png" alt="Sample label image showing demo model CM-120">
-                  <div class="demo-label-copy"><strong>Want to try the scanner first?</strong><small>Use this fictional sample label. OCR loads on first use and needs internet.</small><a href="/assets/demo-model-label.png" download="fix-it-seance-demo-label.png">Download sample label ↗</a></div>
+                  <img src="./assets/demo-model-label.png" alt="Sample label image showing demo model CM-120">
+                  <div class="demo-label-copy"><strong>Want to try the scanner first?</strong><small>Use this fictional sample label. OCR loads on first use and needs internet.</small><a href="./assets/demo-model-label.png" download="fix-it-seance-demo-label.png">Download sample label ↗</a></div>
                   <button class="button button-secondary" id="try-demo-label" type="button">Scan sample</button>
                 </div>
                 </details>
@@ -163,7 +163,7 @@
                   <div><h3 id="guide-title">Your safe-check guide</h3><p id="guide-subtitle">Try one step at a time. Stop if anything feels unsafe.</p></div>
                 </div>
                 <section class="repair-bot" id="repair-bot" aria-labelledby="repair-bot-name">
-                  <img src="/assets/repair-bot.svg" alt="" width="58" height="58">
+                  <img src="./assets/repair-bot.svg" alt="" width="58" height="58">
                   <div class="repair-bot-content">
                     <div class="bot-kicker">WICK</div>
                     <h4 id="repair-bot-name">One safe check at a time.</h4>
@@ -257,6 +257,6 @@
       <footer class="site-footer"><span>WickWorks <span class="footer-separator">✳</span> Make room for a second life.</span><span>Demo project · No repairs are guaranteed</span></footer>
     </div>
     <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
-    <script type="module" src="/app.js"></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

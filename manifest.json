@@ -2,12 +2,17 @@
   "name": "WickWorks",
   "short_name": "WickWorks",
   "description": "A calm, safety-first interactive repair-bot guide for coffee makers, table fans, and blenders.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#11111a",
   "theme_color": "#11111a",
   "icons": [
-    { "src": "/assets/lantern.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "./assets/lantern.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }

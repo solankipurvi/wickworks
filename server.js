@@ -22,6 +22,7 @@ const contentTypes = {
 };
 
 function loadLocalEnv() {
+  if (process.env.NODE_ENV === "production") return;
   try {
     const text = readFileSync(resolve(root, ".env"), "utf8");
     for (const line of text.split(/\r?\n/)) {
@@ -79,7 +80,7 @@ async function handleApi(request, response, pathname) {
   const guide = getGuide(body.applianceId, body.symptomId);
   const context = JSON.stringify({ profile: device, guide });
   if (pathname === "/api/decision") {
-    if (request.headers.origin && ![`http://${request.headers.host}`, `https://${request.headers.host}`].includes(request.headers.origin)) return sendJson(response,403,{error:"Origin not allowed."});
+
     if (!question) return sendJson(response,400,{error:"Describe what you noticed first."});
     const completed = body.completed ?? [];
     if (!Array.isArray(completed) || completed.some((index) => !Number.isInteger(index) || !guide.steps[index]) || new Set(completed).size !== completed.length) return sendJson(response,400,{error:"Invalid checklist progress."});
@@ -104,7 +105,7 @@ async function handleApi(request, response, pathname) {
   const stepIndex = Number(body.stepIndex);
   if (workflow && (!Number.isInteger(stepIndex) || !guide.steps[stepIndex])) return sendJson(response, 400, { error: "Invalid check." });
   const prompt = workflow ? `Return a JSON object with exactly this field: "stepIndices": ${JSON.stringify(guide.steps.map((_, index) => index))}. This is the ordered list of checks for ${device.model}, symptom ${body.symptomId}. Do not add instructions.` : `Current illustrative guide context: ${context}\nUser question: ${question}`;
-  if (request.headers.origin && request.headers.origin !== `http://${request.headers.host}` && request.headers.origin !== `https://${request.headers.host}`) return sendJson(response, 403, { error: "Origin not allowed." });
+
   const minute = Math.floor(Date.now() / 60000);
   if (budget.minute !== minute) { budget.minute = minute; budget.count = 0; }
   if (budget.active >= 2 || budget.count >= 10) return sendJson(response, 429, { error: "Wick is busy. Try again in a minute." });
@@ -145,7 +146,20 @@ const server = createServer(async (request, response) => {
     response.end("Bad request");
     return;
   }
+  if (pathname === "/healthz" && ["GET", "HEAD"].includes(request.method)) {
+    response.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+    response.end(request.method === "HEAD" ? undefined : JSON.stringify({ status: "ok", service: "wickworks" }));
+    return;
+  }
   if (pathname.startsWith("/api/")) {
+    const origin = request.headers.origin;
+    const allowed = new Set((process.env.ALLOWED_ORIGINS ?? '').split(',').map(value=>value.trim()).filter(Boolean));
+    if (origin && ![`http://${request.headers.host}`, `https://${request.headers.host}`].includes(origin) && !allowed.has(origin)) return sendJson(response,403,{error:"Origin not allowed."});
+    if (origin) { response.setHeader("Access-Control-Allow-Origin",origin); response.setHeader("Vary","Origin"); }
+    if (request.method === "OPTIONS") {
+      response.writeHead(204,{"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Access-Control-Max-Age":"600"}); response.end(); return;
+    }
+
     await handleApi(request, response, pathname);
     return;
   }
@@ -154,7 +168,7 @@ const server = createServer(async (request, response) => {
     response.end("Method not allowed");
     return;
   }
-  if (!(pathname === "/" || ["/index.html", "/app.js", "/catalog.js", "/repair-case.js", "/styles.css", "/sw.js", "/manifest.json"].includes(pathname) || /^\/assets\/[a-zA-Z0-9_-]+\.(svg|png|jpg|jpeg|webp)$/.test(pathname))) {
+  if (!(pathname === "/" || ["/index.html", "/app.js", "/api-client.js", "/runtime-config.js", "/safety.js", "/catalog.js", "/repair-case.js", "/styles.css", "/sw.js", "/manifest.json"].includes(pathname) || /^\/assets\/[a-zA-Z0-9_-]+\.(svg|png|jpg|jpeg|webp)$/.test(pathname))) {
     response.writeHead(404); response.end("Not found"); return;
   }
   const requestedPath = pathname === "/" ? "/index.html" : pathname;
@@ -180,5 +194,18 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, "0.0.0.0", () => {
-  console.log(`WickWorks is running at http://localhost:${port}`);
+  console.log(`WickWorks is running at http://localhost:${server.address().port}`);
 });
+
+
+// Render sends SIGTERM before replacing an instance. Let active requests finish.
+let shuttingDown = false;
+function shutdown() {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  server.close(() => process.exit(0));
+  server.closeIdleConnections();
+  setTimeout(() => process.exit(1), 10000).unref();
+}
+process.on("SIGTERM", shutdown);
+process.on("SIGINT", shutdown);

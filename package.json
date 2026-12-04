@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "build": "node scripts/build-pages.js",
+    "check": "node --check app.js && node --check server.js && node --check api-client.js && node --check scripts/build-pages.js"
   },
   "description": "Safety-first appliance repair workflow and portable technician cases",
   "engines": {

@@ -7,3 +7,5 @@
 - Maintain keyboard usability, responsive layouts, visible focus, and reduced-motion support.
 - Run `npm test` after changing model lookup or safety guidance.
 - Do not claim a capability works offline if it depends on an external service or network-loaded library.
+
+- GitHub Pages builds use public-file allowlists and relative URLs. Groq secrets remain on a separate Node service; never embed them in runtime-config.js.

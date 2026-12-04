@@ -1,3 +1,4 @@
+import { apiRequest } from "./api-client.js";
 import {encodeCase, decodeCase} from "./repair-case.js";
 import { APPLIANCES, findAppliance, findDevice, getGuide, getSymptoms, getSymptom } from "./catalog.js";
 
@@ -309,7 +310,7 @@ function renderGuide() {
 async function loadWickModels() {
   const select = $("#wick-model");
   try {
-    const response = await fetch("/api/models", { cache: "no-store" });
+    const response = await apiRequest("models", { cache: "no-store" });
     const data = await response.json();
     select.replaceChildren();
     if (!data.configured || !data.models?.length) {
@@ -362,7 +363,7 @@ async function askWick(event) {
   answer.textContent = "Looking at your question…";
   submit.disabled = true;
   try {
-    const response = await fetch("/api/ask-wick", {
+    const response = await apiRequest("ask-wick", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ model: $("#wick-model").value, question, deviceModel: state.device.model, applianceId: state.applianceId, symptomId: state.symptomId })
     });
@@ -783,7 +784,7 @@ async function scanDemoLabel() {
   const button = $("#try-demo-label");
   button.disabled = true;
   try {
-    const response = await fetch("/assets/demo-model-label.png");
+    const response = await fetch("./assets/demo-model-label.png");
     if (!response.ok) throw new Error("Could not load the sample label image.");
     const image = await response.blob();
     const file = new File([image], "fix-it-seance-demo-label.png", { type: image.type || "image/png" });
@@ -909,7 +910,7 @@ renderLogSummary();
 
 renderModelHints();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {
     showToast("Offline caching could not be enabled in this browser.", "error");
   }));
 }
@@ -1005,7 +1006,7 @@ $("#observation-form").addEventListener("submit", async (event) => {
   submit.disabled = true; result.dataset.loading = "true";
   result.textContent = "Wick is checking your observation…";
   try {
-    const response = await fetch("/api/decision", { method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
+    const response = await apiRequest("decision", { method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
       body: JSON.stringify({ applianceId:state.applianceId,deviceModel:state.device.model,symptomId:state.symptomId,question,history:observations.filter(note=>note.key===key).slice(-6).map(({question,action})=>({question,action})),completed:state.checkedSteps[key]??[],stopped:state.guideOutcome === "Needs a technician" }) });
     const data = await response.json();
     if (key !== activeGuideKey() || controller.signal.aborted) return;

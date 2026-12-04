@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: wickworks
+    runtime: node
+    region: virginia
+    plan: free
+    branch: main
+    buildCommand: npm run check && npm test
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: GROQ_API_KEY
+        sync: false

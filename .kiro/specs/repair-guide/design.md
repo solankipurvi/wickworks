@@ -31,3 +31,7 @@
 ## Safety UX
 
 Use explicit stop language near the guide steps, never hide warnings in a footer. The leak guides tell users not to run a wet appliance. Fan guidance never asks users to reach through a guard; blender guidance never asks users to touch blades or bypass an interlock. Unknown symptoms use the conservative general guide. Do not generate or imply model-specific advice from a model number alone.
+
+## Static deployment
+
+`npm run build` generates a public-only `dist/` for GitHub Pages. `api-client.js` centralizes service calls; `runtime-config.js` holds only a public backend URL. Shared `safety.js` supports hazard stops without the backend. CORS uses an explicit origin allowlist for separately hosted Node services. Relative assets, manifest scope, and service-worker resources support repository subpaths. CI checks, tests, and builds before deployment.

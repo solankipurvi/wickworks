@@ -5,7 +5,7 @@ export const APPLIANCES = [
     shortName: "Coffee maker",
     description: "Reservoir · filter basket · carafe",
     icon: "☕",
-    image: "/assets/demo-drip-coffee-maker.svg",
+    image: "./assets/demo-drip-coffee-maker.svg",
     models: ["CM-120", "CM-240", "CM-500"]
   },
   {
@@ -14,7 +14,7 @@ export const APPLIANCES = [
     shortName: "Table fan",
     description: "Portable household fan",
     icon: "✺",
-    image: "/assets/demo-table-fan.svg",
+    image: "./assets/demo-table-fan.svg",
     models: ["TF-210", "TF-310", "TF-520"]
   },
   {
@@ -23,7 +23,7 @@ export const APPLIANCES = [
     shortName: "Blender",
     description: "Removable jar with lid",
     icon: "◈",
-    image: "/assets/demo-blender.svg",
+    image: "./assets/demo-blender.svg",
     models: ["BL-100", "BL-220", "BL-350"]
   }
 ];
