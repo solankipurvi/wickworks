@@ -125,54 +125,6 @@ Keep `.kiro/` in the public source repository. Describe actual Kiro usage accura
 
 Source is provided under the [MIT License](LICENSE). Appliance and Wick illustrations and the sample label are project assets, not photos of actual manufacturer products. Editable SVGs and sample PNGs are retained for the app and recording. Third-party services and downloaded libraries remain subject to their respective terms.
 
-## Publish the frontend on GitHub Pages
-
-GitHub Pages serves static files; it cannot run the Node/Groq backend. The frontend supports both project URLs such as `/wickworks/` and root/custom-domain hosting. All original frontend features remain: selection, OCR, authored checks, history, import/export, suggestions, and offline caching. Live Groq decisions and chat require a separately hosted Node service. Common-hazard stopping also runs in the browser, including static/offline mode.
-
-### Build and deploy
-
-```sh
-npm test
-npm run check
-npm run build
-```
-
-The generated `dist/` contains only public app files. Never upload the full working directory or `.env` as a Pages artifact. `dist/` is ignored by Git and rebuilt by CI.
-
-1. In GitHub repository **Settings → Pages**, select **GitHub Actions** as the publishing source.
-2. Commit and push these changes to `main`. `.github/workflows/pages.yml` runs checks/tests and builds on push. If choosing Pages instead of Render, run it manually from the Actions tab to deploy `dist/` after enabling Pages.
-3. The expected project URL is `https://solankipurvi.github.io/wickworks/`; confirm the actual URL in the deployment output. Adding the workflow does not itself mean the site has been published.
-
-### Keep cloud AI enabled
-
-Host the existing Node app on a Node-compatible host using `npm start`. Set these **backend** environment variables there:
-
-```text
-GROQ_API_KEY=<your secret, server-side only>
-ALLOWED_ORIGINS=https://solankipurvi.github.io
-PORT=<provided by your host, if needed>
-```
-
-In the GitHub repository's **Settings → Secrets and variables → Actions → Variables**, set the public repository variable:
-
-```text
-API_BASE_URL=https://your-node-service.example/
-```
-
-Use the service root, not `/api/decision`. A service prefix such as `https://example.com/wickworks-service/` is supported if your reverse proxy routes its `api/*` paths to the Node service. Re-run the Pages workflow after changing the variable. The value is public and must never contain credentials or API keys. For a custom frontend domain, also allow its exact origin on the backend.
-
-With no `API_BASE_URL`, the Pages build intentionally disables cloud calls and explains that the service is not connected. Local checks and hazard stopping continue. Local `npm start` retains same-origin API calls through the checked-in `runtime-config.js`. Neither CORS nor in-process budgets replace durable abuse controls for a public backend.
-
-To build a configured frontend locally:
-
-```sh
-API_BASE_URL=https://your-node-service.example/ npm run build
-```
-
-### Pages validation
-
-Test the generated site under a repository subpath, not just `/`: artwork, dropdowns, three checks, save/reopen, case transfer, sample OCR, and offline reload after a first online visit. Verify cloud calls from the frontend origin, allowed preflight requests, and rejection of other origins. The build tests check the public allowlist, relative URLs, and rejection of unsafe/credential-bearing service URLs.
-
 ## Deploy the complete app on Render
 
 Render **Web Service** hosting runs the UI and Groq API together at one HTTPS origin. Unlike Pages, no separate `API_BASE_URL` is needed. Keep the checked-in `runtime-config.js`; do not use the Pages `dist/` folder as the service root.
