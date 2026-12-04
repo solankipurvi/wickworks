@@ -1,4 +1,4 @@
-import { findDevice, getGuide, getSymptom, getSymptoms, findAppliance } from "./catalog.js";
+import { findDevice, getGuide, getSymptom, getSymptoms, findAppliance } from "../shared/catalog.js";
 import { hazardDetected, STOP_MESSAGE, requestDecision } from "./decisions.js";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -6,7 +6,9 @@ import { readFileSync } from "node:fs";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
+const projectRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const frontendRoot = resolve(projectRoot, "frontend");
+const sharedRoot = resolve(projectRoot, "shared");
 const port = Number(process.env.PORT ?? 4173);
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
@@ -24,7 +26,7 @@ const contentTypes = {
 function loadLocalEnv() {
   if (process.env.NODE_ENV === "production") return;
   try {
-    const text = readFileSync(resolve(root, ".env"), "utf8");
+    const text = readFileSync(resolve(projectRoot, ".env"), "utf8");
     for (const line of text.split(/\r?\n/)) {
       const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
       if (!match || process.env[match[1]]) continue;
@@ -168,12 +170,17 @@ const server = createServer(async (request, response) => {
     response.end("Method not allowed");
     return;
   }
-  if (!(pathname === "/" || ["/index.html", "/app.js", "/api-client.js", "/runtime-config.js", "/safety.js", "/catalog.js", "/repair-case.js", "/styles.css", "/sw.js", "/manifest.json"].includes(pathname) || /^\/assets\/[a-zA-Z0-9_-]+\.(svg|png|jpg|jpeg|webp)$/.test(pathname))) {
+  const frontendFiles = new Set(["/index.html", "/app.js", "/api-client.js", "/runtime-config.js", "/styles.css", "/sw.js", "/manifest.json"]);
+  const sharedFiles = new Set(["/shared/catalog.js", "/shared/safety.js", "/shared/repair-case.js"]);
+  const isAsset = /^\/assets\/[a-zA-Z0-9_-]+\.(svg|png|jpg|jpeg|webp)$/.test(pathname);
+  if (!(pathname === "/" || frontendFiles.has(pathname) || sharedFiles.has(pathname) || isAsset)) {
     response.writeHead(404); response.end("Not found"); return;
   }
   const requestedPath = pathname === "/" ? "/index.html" : pathname;
-  const target = resolve(root, `.${requestedPath}`);
-  if (target !== root && !target.startsWith(`${root}${sep}`)) {
+  const base = pathname.startsWith("/shared/") ? sharedRoot : frontendRoot;
+  const relativePath = pathname.startsWith("/shared/") ? pathname.slice("/shared/".length) : requestedPath.replace(/^\//, "");
+  const target = resolve(base, relativePath);
+  if (target !== base && !target.startsWith(`${base}${sep}`)) {
     response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
     response.end("Forbidden");
     return;

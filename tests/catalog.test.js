@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { APPLIANCES, DEVICES, findDevice, getGuide, getSymptoms, getSymptom, normalizeModel } from "./catalog.js";
+import { APPLIANCES, DEVICES, findDevice, getGuide, getSymptoms, getSymptom, normalizeModel } from "../shared/catalog.js";
 
 test("the demo catalog contains coffee makers, table fans, and countertop blenders", () => {
   assert.deepEqual(APPLIANCES.map((appliance) => appliance.id), ["coffee-maker", "desk-fan", "blender"]);

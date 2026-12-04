@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {getGuide} from './catalog.js';
-import {hazardDetected,validateDecision,requestDecision} from './decisions.js';
+import {getGuide} from '../shared/catalog.js';
+import {hazardDetected,validateDecision,requestDecision} from '../backend/decisions.js';
 const guide=getGuide('desk-fan','fan-no-power');
 test('hazards and stuck controls require local stop',()=>{for(const text of ['smoke appears','control feels stuck','cord is damaged','not sure it is safe'])assert.equal(hazardDetected(text),true);});
 test('only next incomplete authored step may be selected',()=>{assert.deepEqual(validateDecision({action:'continue',stepIndex:1},guide,[0]).step,guide.steps[1]);for(const raw of [{action:'continue',stepIndex:2},{action:'continue',stepIndex:-1},{action:'repair',instructions:'open it'}])assert.throws(()=>validateDecision(raw,guide,[]));});

@@ -1,5 +1,5 @@
 import { API_BASE_URL } from './runtime-config.js';
-import { hazardDetected, STOP_MESSAGE } from './safety.js';
+import { hazardDetected, STOP_MESSAGE } from './shared/safety.js';
 
 export async function apiRequest(route, options = {}) {
   if (route === 'decision') {

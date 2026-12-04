@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 
 test('production service binds assigned PORT, serves app and health, protects secrets, and shuts down', async () => {
-  const child = spawn(process.execPath, ['server.js'], {
+  const child = spawn(process.execPath, ['backend/server.js'], {
     env: { ...process.env, PORT: '0', NODE_ENV: 'production', GROQ_API_KEY: '' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -29,6 +29,10 @@ test('production service binds assigned PORT, serves app and health, protects se
     assert.equal(await head.text(), '');
     assert.equal(head.headers.get('cache-control'), 'no-store');
     assert.equal((await fetch(`${base}/`)).status, 200);
+    assert.match(await (await fetch(`${base}/app.js`)).text(), /from "\.\/shared\/catalog\.js"/);
+    assert.match(await (await fetch(`${base}/shared/catalog.js`)).text(), /APPLIANCES/);
+    assert.equal((await fetch(`${base}/assets/lantern.svg`)).status, 200);
+    assert.equal((await fetch(`${base}/backend/server.js`)).status, 404);
     assert.equal((await fetch(`${base}/.env`)).status, 404);
     assert.equal((await fetch(`${base}/render.yaml`)).status, 404);
     assert.deepEqual(await (await fetch(`${base}/api/models`)).json(), { configured: false, models: [] });

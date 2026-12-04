@@ -1,6 +1,6 @@
 // AI selects actions; this module owns every user-facing repair instruction.
-import {CLARIFICATIONS, STOP_MESSAGE} from "./safety.js";
-export {CLARIFICATIONS, STOP_MESSAGE, hazardDetected} from "./safety.js";
+import {CLARIFICATIONS, STOP_MESSAGE} from "../shared/safety.js";
+export {CLARIFICATIONS, STOP_MESSAGE, hazardDetected} from "../shared/safety.js";
 export function validateDecision(raw, guide, completed = []) {
   if (!raw || typeof raw !== "object") throw new Error("Invalid decision");
   if (raw.action === "stop") return { action: "stop", message: STOP_MESSAGE };

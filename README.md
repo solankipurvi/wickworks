@@ -76,12 +76,12 @@ All profiles and checks are illustrative, not manufacturer-verified instructions
 
 Provider availability and account quotas vary. Consult [Groq models](https://console.groq.com/docs/models), [rate limits](https://console.groq.com/docs/rate-limits), and [structured outputs](https://console.groq.com/docs/structured-outputs).
 
-## Tests and rehearsal
+## Tests
 
 ```sh
 npm test
-node --check app.js
-node --check server.js
+node --check frontend/app.js
+node --check backend/server.js
 ```
 
 The test suite covers category-scoped lookup, safety guidance, validated decisions, provider failure handling, and portable-case imports. It does not certify physical appliance safety.
@@ -93,31 +93,21 @@ Before recording or deploying, rehearse:
 - Pause/resume, three completed checks, safety disclosure expansion, and footer separation.
 - Save, update, reload, reopen, export, import into a fresh browser, and delete.
 - Offline reload after an online visit, mobile layout, and keyboard focus.
-- Private URLs such as `/.env`, `/server.js`, and `/.kiro/steering/product.md` return 404.
+- Private URLs such as `/.env`, `/backend/server.js`, and `/.kiro/steering/product.md` return 404.
 
 ## Architecture
 
 | File | Responsibility |
 | --- | --- |
-| `index.html`, `styles.css`, `app.js` | Interface, workflow state, OCR, local storage, case display/export |
-| `catalog.js` | Fictional profiles, symptoms, authored external checks |
-| `decisions.js` | Groq decision requests, local hazard detection, action validation |
-| `repair-case.js` | Versioned JSON case format and import validation |
-| `server.js` | Public-file allowlist, API routes, credential loading, request budget |
-| `sw.js`, `manifest.json` | Offline app shell and PWA metadata |
-| `*.test.js` | Node test suites |
-| `assets/` | Appliance/Wick artwork and sample labels |
+| `frontend/` | HTML, CSS, browser workflow, PWA files, and artwork |
+| `backend/` | Node HTTP server and Groq decision validation |
+| `shared/` | Catalog, safety rules, and repair-case format used by both sides |
+| `scripts/` | Optional static build utility |
+| `tests/` | Node test suites |
+| `frontend/assets/` | Appliance/Wick artwork and sample labels |
 | `.kiro/` | Project steering, requirements, design, and tasks |
 
 The server limits AI work to two concurrent requests and ten requests per minute per process. These memory-based limits reset on restart and do not replace authentication, durable quotas, monitoring, or deployment hardening for unrestricted public traffic.
-
-## Hackathon and demo
-
-- [Frankenstein category thesis and component map](FRANKENSTEIN.md)
-- [Timed demo script, recording checklist, and usability-study protocol](DEMO-REHEARSAL.md)
-- [Official Kiroween rules](https://kiroween.devpost.com/rules)
-
-The connected demonstration is **scan → observe → constrained AI decision → local safety stop → portable technician case**.
 
 Keep `.kiro/` in the public source repository. Describe actual Kiro usage accurately: artifact files alone do not establish session evidence. Real first-time-user testing, the final video, public repository, and deployment must be completed and verified by the entrant; do not infer completion from this documentation. Category acceptance and prizes are not guaranteed.
 
@@ -127,7 +117,7 @@ Source is provided under the [MIT License](LICENSE). Appliance and Wick illustra
 
 ## Deploy the complete app on Render
 
-Render **Web Service** hosting runs the UI and Groq API together at one HTTPS origin. Unlike Pages, no separate `API_BASE_URL` is needed. Keep the checked-in `runtime-config.js`; do not use the Pages `dist/` folder as the service root.
+Render **Web Service** hosting runs the UI and Groq API together at one HTTPS origin. Keep `frontend/runtime-config.js` configured for the same origin and use the repository root as the service root.
 
 `render.yaml` defines a Node web service in **Virginia** (`region: virginia`), Render's region identifier for this location, rather than the AWS identifier `us-east-1`. Region is selected when creating the service. The template uses the free plan; review the plan and limits in your account before provisioning.
 

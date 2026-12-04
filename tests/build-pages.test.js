@@ -9,10 +9,11 @@ test('Pages build ships a public allowlist with project-relative paths', () => {
     cwd: root, env: { ...process.env, API_BASE_URL: '' },
   });
   const read = path => readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8');
-  for (const file of ['.env', 'server.js', 'decisions.js', 'decisions.test.js', '.kiro', 'README.md']) {
+  for (const file of ['.env', 'backend/server.js', 'backend/decisions.js', 'decisions.test.js', '.kiro', 'README.md']) {
     assert.equal(existsSync(new URL(`../dist/${file}`, import.meta.url)), false, file);
   }
   assert.match(read('runtime-config.js'), /API_BASE_URL = null/);
+  assert.equal(existsSync(new URL('../dist/shared/catalog.js', import.meta.url)), true);
   assert.doesNotMatch(read('index.html'), /(?:src|href)="\/(?!\/)/);
   const manifest = JSON.parse(read('manifest.json'));
   assert.equal(manifest.scope, './');

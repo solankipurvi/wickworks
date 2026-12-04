@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {encodeCase,decodeCase} from './repair-case.js';import {getGuide} from './catalog.js';
+import {encodeCase,decodeCase} from '../shared/repair-case.js';import {getGuide} from '../shared/catalog.js';
 const plan={applianceId:'desk-fan',model:'TF-310',symptomId:'fan-no-power',checks:getGuide('desk-fan','fan-no-power').steps.map(step=>({title:step.title,checked:true})),outcome:'In progress',observations:[{question:'control feels stuck',action:'stop',message:'Seek help',source:'groq'}]};
 test('portable case preserves completed checks and stop but marks notes unverified',()=>{const decoded=decodeCase(encodeCase(plan));assert.equal(decoded.outcome,'Needs a technician');assert.equal(decoded.checks.every(c=>c.checked),true);assert.equal(decoded.observations[0].source,'imported-unverified');});
 test('case import rejects unsupported and mismatched profiles',()=>{for(const change of [{model:'UNKNOWN'},{applianceId:'blender'},{symptomId:'fake'},{checks:[]}])assert.throws(()=>decodeCase(encodeCase({...plan,...change})));});

@@ -2,12 +2,9 @@
 
 ## Architecture
 
-- `index.html` provides accessible, semantic screens and form controls.
-- `styles.css` defines the responsive dark, lantern-inspired visual system.
-- `catalog.js` owns the three illustrative appliance catalogs, appliance-scoped symptoms, and bounded guide content.
-- `app.js` connects appliance/model selection, the interactive virtual repair bot, optional client-side OCR, local repair log, manual links, and external search actions.
-- `sw.js` caches the local app shell; it does not cache or proxy external manual, OCR, or map results.
-- `server.js` serves public files and proxies bounded Groq requests without runtime packages.
+- `frontend/` contains the accessible interface, styles, browser workflow, PWA shell, and artwork.
+- `shared/` owns the appliance catalog, safety rules, and versioned repair-case format used by the browser and server.
+- `backend/` serves the frontend allowlist and proxies bounded Groq requests without runtime packages.
 
 ## Data and trust boundaries
 
@@ -34,4 +31,4 @@ Use explicit stop language near the guide steps, never hide warnings in a footer
 
 ## Static deployment
 
-`npm run build` generates a public-only `dist/` for GitHub Pages. `api-client.js` centralizes service calls; `runtime-config.js` holds only a public backend URL. Shared `safety.js` supports hazard stops without the backend. CORS uses an explicit origin allowlist for separately hosted Node services. Relative assets, manifest scope, and service-worker resources support repository subpaths. CI checks, tests, and builds before deployment.
+`npm start` launches the Render-ready Node service. `frontend/api-client.js` centralizes service calls; `frontend/runtime-config.js` contains only a public service URL. Shared safety rules support hazard stops without the backend. CORS uses an explicit origin allowlist for separately hosted Node services. Relative assets, manifest scope, and service-worker resources support subpath hosting.

@@ -1,6 +1,6 @@
 import { apiRequest } from "./api-client.js";
-import {encodeCase, decodeCase} from "./repair-case.js";
-import { APPLIANCES, findAppliance, findDevice, getGuide, getSymptoms, getSymptom } from "./catalog.js";
+import {encodeCase, decodeCase} from "./shared/repair-case.js";
+import { APPLIANCES, findAppliance, findDevice, getGuide, getSymptoms, getSymptom } from "./shared/catalog.js";
 
 const STORAGE_KEY = "fixit-seance-repair-log-v1";
 const safetyStops = new Set();
