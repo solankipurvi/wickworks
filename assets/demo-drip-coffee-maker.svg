@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 48 260 305" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration of a countertop drip coffee maker</title>
+  <desc id="desc">A charcoal drip coffee maker with a water reservoir, filter basket and glass carafe, shown on a kitchen counter.</desc>
+  <defs>
+    <linearGradient id="scene" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#292532"/>
+      <stop offset="1" stop-color="#171720"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2=".2">
+      <stop stop-color="#4a4650"/>
+      <stop offset=".36" stop-color="#77717a"/>
+      <stop offset=".68" stop-color="#46424b"/>
+      <stop offset="1" stop-color="#302e38"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#d5e0dc" stop-opacity=".12"/>
+      <stop offset=".28" stop-color="#f2ece1" stop-opacity=".42"/>
+      <stop offset=".7" stop-color="#c5d0d0" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#eef0e7" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#bf8250"/>
+      <stop offset="1" stop-color="#66392c"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#eab56b" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#eab56b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-.4" y="-.4" width="1.8" height="2">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+
+  <circle cx="278" cy="170" r="152" fill="url(#glow)"/>
+  <path d="M45 323h430v24H45z" fill="#3a3030"/>
+  <path d="M45 323h430" stroke="#78634d" stroke-opacity=".8" stroke-width="2"/>
+  <ellipse cx="273" cy="338" rx="136" ry="17" fill="#050509" opacity=".65" filter="url(#shadow)"/>
+  <path d="M196 105c0-12 10-22 22-22h115c12 0 22 10 22 22v31H196z" fill="url(#metal)" stroke="#aaa0a0" stroke-opacity=".5"/>
+  <path d="M221 87V63h91v24" fill="#312e37" stroke="#7d7378" stroke-width="2"/>
+  <rect x="233" y="69" width="67" height="10" rx="5" fill="#17171f"/>
+  <path d="M340 112h26c17 0 30 14 30 31v117h-51V151c0-5-4-9-9-9h-5v-30z" fill="#62807d" fill-opacity=".29" stroke="#b3c5b7" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M351 138h31M354 158h26M354 178h26M354 198h26" stroke="#d3decf" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M183 129c0-11 9-20 20-20h138c11 0 20 9 20 20v132H183z" fill="url(#metal)" stroke="#b5a7a5" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M200 135h145v90H200z" fill="#292832"/>
+  <path d="M204 141h137v76H204z" fill="#38343d"/>
+  <rect x="232" y="155" width="81" height="34" rx="7" fill="#161820" stroke="#746b68"/>
+  <rect x="245" y="166" width="25" height="4" rx="2" fill="#a5b79e"/>
+  <circle cx="286" cy="168" r="4" fill="#f3bd65"/>
+  <circle cx="302" cy="168" r="4" fill="#9bc5a2"/>
+  <path d="M221 201h99" stroke="#1b1a22" stroke-width="5" stroke-linecap="round"/>
+  <rect x="254" y="198" width="34" height="6" rx="3" fill="#d2a460"/>
+  <path d="M219 226h103l-12 23h-79z" fill="#25232b" stroke="#6b6268"/>
+  <path d="M229 232h83l-7 12h-69z" fill="#17171d"/>
+  <rect x="265" y="235" width="12" height="8" rx="2" fill="#ba7745"/>
+  <path d="M210 247h117l-12 10h-93z" fill="#39353c"/>
+  <path d="M221 258h96v58c0 11-9 20-20 20h-57c-11 0-19-9-19-20z" fill="url(#glass)" stroke="#d4d7ca" stroke-opacity=".8" stroke-width="2"/>
+  <path d="M229 287h80v28c0 9-7 15-16 15h-49c-9 0-15-6-15-15z" fill="url(#coffee)" opacity=".94"/>
+  <path d="M309 270h16c18 0 25 12 25 25s-8 26-25 26h-12" fill="none" stroke="#d3d5ca" stroke-opacity=".8" stroke-width="7"/>
+  <path d="M230 267h79" stroke="#faf1db" stroke-opacity=".45" stroke-width="3"/>
+  <path d="M228 320h90" stroke="#dbc8a4" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M179 335h164c7 0 12-5 12-12v-7H169v7c0 7 4 12 10 12z" fill="#27242d" stroke="#6c6266"/>
+  <rect x="197" y="305" width="31" height="12" rx="3" fill="#c69d63" opacity=".9"/>
+  <text x="260" y="374" fill="#c7a46d" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" text-anchor="middle">DEMO · DRIP COFFEE MAKER</text>
+  <path d="M96 105h38M84 118h22M402 83h27" stroke="#9e8ca9" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+  <path d="m105 82 4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#eec67e" opacity=".84"/>
+  <circle cx="419" cy="236" r="3" fill="#d9b579"/>
+  <circle cx="123" cy="252" r="2" fill="#b9a2c6"/>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "name": "wickworks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "description": "Safety-first appliance repair workflow and portable technician cases",
+  "engines": {
+    "node": ">=20"
+  }
+}

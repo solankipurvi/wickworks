@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Local tooling and generated output
+npm-debug.log*
+*.log
+coverage/
+playwright-report/
+test-results/
+.DS_Store?
+Thumbs.db

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11111a">
+    <meta name="description" content="A calm, safety-first interactive repair-bot guide for coffee makers, table fans, and blenders.">
+    <title>WickWorks — Repair, not replace</title>
+    <link rel="icon" href="/assets/lantern.svg" type="image/svg+xml">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="WickWorks home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M11 5.5h10M13 5.5V9l-5 5.1v10.4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V14.1L19 9V5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 15h14M13 19.3c.9-1 1.8-1 2.7 0 .9 1 1.8 1 2.7 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M16 1.5v2M5.2 7.1l1.5 1.5M26.8 7.1l-1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">Wick<span>Works</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" type="button" data-screen="diagnose">Troubleshoot</button>
+          <button class="nav-link" type="button" data-screen="saved">Repair history <span class="nav-count" id="saved-count">0</span></button>
+          <button class="nav-link" type="button" data-screen="about">How it works</button>
+        </nav>
+        <div class="topbar-right">
+          <button class="icon-button mobile-menu" type="button" id="menu-button" aria-label="Open menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="view active" id="screen-diagnose" aria-labelledby="page-title">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-star">✳</span> From appliance label to repair decision</div>
+              <h1 id="page-title">Something not working?<br><span>Start here.</span></h1>
+              <p class="hero-description">Scan a label, describe the problem, and work through safe checks. Keep one repair case from first observation to technician handoff.</p>
+              <div class="support-badge">
+                <span class="support-badge-icon" aria-hidden="true" id="support-badge-icon">✳</span>
+                <span><strong id="support-badge-title">CHOOSE FROM THREE APPLIANCES</strong><b id="support-badge-name">Coffee maker · Table fan · Blender</b><small id="support-badge-detail">Start with a few simple checks</small></span>
+              </div>
+              <div class="hero-note"><span class="note-icon">✦</span><span>Start with the simple things. Wick will never ask you to open an appliance.</span></div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orb orb-one"></div><div class="orb orb-two"></div>
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <img class="demo-maker-image" id="hero-appliance-image" src="/assets/demo-drip-coffee-maker.svg" alt="">
+              <span class="spark spark-a">✦</span><span class="spark spark-b">✳</span><span class="spark spark-c">✧</span>
+              <span class="art-caption">a second life, one small fix at a time</span>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <section class="workflow-card" aria-labelledby="workflow-title">
+              <div class="workflow-heading">
+                <div>
+                  <div class="section-kicker">REPAIR WORKFLOW</div>
+                  <h2 id="workflow-title">What would you like to check?</h2>
+                </div>
+                <div class="step-indicator" aria-label="Step 1 of 4"><span class="step-current">01</span><span class="step-divider"></span><span>04</span></div>
+              </div>
+              <div class="progress-track"><span id="progress-bar"></span></div>
+
+              <div class="step-panel active" id="step-appliance">
+                <div class="step-title-row">
+                  <span class="step-number">01</span>
+                  <div><h3>Choose your appliance</h3><p>Wick has simple demo guides for three everyday machines.</p></div>
+                </div>
+                <div class="appliance-grid" id="appliance-grid" role="group" aria-label="Choose an appliance">
+                  <button class="appliance-option" type="button" data-appliance="coffee-maker" aria-pressed="false">
+                    <span class="appliance-option-image"><img src="/assets/demo-drip-coffee-maker.svg" alt=""></span>
+                    <span class="appliance-option-copy"><strong>Drip coffee maker</strong><small>Reservoir · basket · carafe</small></span>
+                    <span class="appliance-option-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button class="appliance-option" type="button" data-appliance="desk-fan" aria-pressed="false">
+                    <span class="appliance-option-image"><img src="/assets/demo-table-fan.svg" alt=""></span>
+                    <span class="appliance-option-copy"><strong>Table fan</strong><small>Portable household fan</small></span>
+                    <span class="appliance-option-check" aria-hidden="true">✓</span>
+                  </button>
+                  <button class="appliance-option" type="button" data-appliance="blender" aria-pressed="false">
+                    <span class="appliance-option-image"><img src="/assets/demo-blender.svg" alt=""></span>
+                    <span class="appliance-option-copy"><strong>Countertop blender</strong><small>Removable jar and lid</small></span>
+                    <span class="appliance-option-check" aria-hidden="true">✓</span>
+                  </button>
+                </div>
+                <details class="appliance-suggestions"><summary>Suggest a missing appliance</summary>
+                  <p class="suggestion-intro">Can’t find your appliance? Tell us what’s missing. We’ll try to add support for it soon.</p>
+                  <form id="suggestion-form">
+                    <label for="suggestion-appliance">Appliance name</label>
+                    <input id="suggestion-appliance" maxlength="80" placeholder="e.g. Toaster" required>
+                    <label for="suggestion-detail">What would you like help with?</label>
+                    <textarea id="suggestion-detail" maxlength="600" rows="2" placeholder="Describe the problem or feature you’d like." required></textarea>
+                    <p>Saved in this browser only. Download your suggestions to share with the project team.</p>
+                    <div class="suggestion-actions"><button class="button button-secondary" type="submit">Save suggestion</button><button class="button button-quiet" id="export-suggestions" type="button">Download suggestions</button></div>
+                  </form>
+                  <p id="suggestion-status" role="status"></p>
+                  <ul id="suggestion-list"></ul>
+                </details>
+                <p class="scope-note">Demo profiles only—not manufacturer-verified. Choose the closest appliance type; unfamiliar or built-in models are out of scope.</p>
+                <div class="workflow-footer">
+                  <span class="privacy-note">✦ Guides are illustrative and stay on this device.</span>
+                  <button class="button button-primary button-next" id="continue-appliance-button" type="button" disabled>Choose your model <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+
+              <div class="step-panel" id="step-device" hidden>
+                <div class="step-title-row">
+                  <span class="step-number">02</span>
+                  <div><h3>Find your model</h3><p id="model-step-description">Look for a rating label on your appliance.</p></div>
+                </div>
+                <div class="model-choice"><label class="field-label" for="model-select">Choose a model</label><select id="model-select"><option value="">Select a model</option></select><div class="model-result" id="model-result" aria-live="polite" hidden></div></div><details class="manual-model-entry"><summary>Enter a different model or scan a label</summary><label class="field-label" for="model-input">Model number <span class="optional-label">— or try a demo ID</span></label>
+                <div class="model-entry">
+                  <div class="input-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <input id="model-input" type="text" autocomplete="off" placeholder="e.g. CM-120" aria-describedby="model-hint">
+                    <button class="clear-input" id="clear-model" type="button" aria-label="Clear model number" hidden>×</button>
+                  </div>
+                  <button class="button button-primary" id="identify-button" type="button">Identify model <span aria-hidden="true">→</span></button>
+                </div>
+                <p class="field-hint" id="model-hint"></p>
+                <div class="scan-divider"><span>or scan the label</span></div>
+                <label class="upload-zone" for="label-photo" id="upload-zone">
+                  <input id="label-photo" type="file" accept="image/*" capture="environment">
+                  <span class="upload-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.2-1.5h6.6L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.2" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  <span class="upload-copy"><strong id="upload-title">Take a photo or upload the label</strong><small id="upload-subtitle">We’ll read it in your browser. Your photo stays on this device.</small></span>
+                  <span class="upload-action" id="upload-action">Choose photo <span aria-hidden="true">↗</span></span>
+                </label>
+                <div class="demo-label-card" id="demo-label-card" hidden>
+                  <img src="/assets/demo-model-label.png" alt="Sample label image showing demo model CM-120">
+                  <div class="demo-label-copy"><strong>Want to try the scanner first?</strong><small>Use this fictional sample label. OCR loads on first use and needs internet.</small><a href="/assets/demo-model-label.png" download="fix-it-seance-demo-label.png">Download sample label ↗</a></div>
+                  <button class="button button-secondary" id="try-demo-label" type="button">Scan sample</button>
+                </div>
+                </details>
+                <div class="workflow-footer">
+                  <button class="button button-quiet" id="back-to-appliance-button" type="button"><span aria-hidden="true">←</span> Change appliance</button>
+                  <span class="privacy-note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 4 5v4.3c0 3.7 2.6 6.4 6 8.2 3.4-1.8 6-4.5 6-8.2V5l-6-2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m7.5 9.8 1.7 1.7 3.4-3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Your photo is processed in your browser</span>
+                  <button class="button button-primary button-next" id="continue-button" type="button" disabled>Choose a symptom <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+
+              <div class="step-panel" id="step-symptom" hidden>
+                <div class="step-title-row">
+                  <span class="step-number">03</span>
+                  <div><h3>What’s going on?</h3><p id="selected-device-label">Choose the closest match. No diagnosis is certain.</p></div>
+                </div>
+                <div class="symptom-grid" id="symptom-grid"></div>
+                <div class="workflow-footer">
+                  <button class="button button-quiet" id="back-to-device" type="button"><span aria-hidden="true">←</span> Back</button>
+                  <button class="button button-primary" id="show-guide-button" type="button" disabled>Start troubleshooting <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+
+              <div class="step-panel" id="step-guide" hidden>
+                <div class="step-title-row">
+                  <span class="step-number">04</span>
+                  <div><h3 id="guide-title">Your safe-check guide</h3><p id="guide-subtitle">Try one step at a time. Stop if anything feels unsafe.</p></div>
+                </div>
+                <section class="repair-bot" id="repair-bot" aria-labelledby="repair-bot-name">
+                  <img src="/assets/repair-bot.svg" alt="" width="58" height="58">
+                  <div class="repair-bot-content">
+                    <div class="bot-kicker">WICK</div>
+                    <h4 id="repair-bot-name">One safe check at a time.</h4>
+                    <p id="bot-message" aria-live="polite">I’ll keep the steps simple. I can guide this checklist, but I don’t control or connect to your appliance.</p>
+                    <div class="bot-actions" role="group" aria-label="Tell Wick how the checks went">
+                      <button class="bot-action" id="bot-fixed" type="button">It’s fixed</button>
+                      <button class="bot-action" id="bot-still-happening" type="button">Still happening</button>
+                      <button class="bot-action bot-action-stop" id="bot-stop" type="button">Stop — unsafe</button>
+                    </div>
+                  </div>
+                </section>
+                <details class="extra-help"><summary>Ask Wick a question</summary><section class="wick-ai-panel" aria-labelledby="wick-ai-title">
+                  <div class="wick-ai-heading"><div><div class="bot-kicker">HAVE A QUESTION?</div><h4 id="wick-ai-title">Ask about a step</h4></div><label hidden class="wick-model-label" for="wick-model">Mode<select id="wick-model" aria-label="Choose Wick explanation mode"><option>Loading available models…</option></select></label></div>
+                  <p class="wick-ai-disclaimer">Wick can explain these checks. Answers may be wrong; check your appliance’s official manual.</p>
+                  <form id="wick-ai-form"><label class="sr-only" for="wick-ai-question">Ask Wick a question about this guide</label><textarea id="wick-ai-question" maxlength="1200" rows="2" placeholder="Which step would you like help with?" required></textarea><button class="button button-secondary" id="wick-ai-submit" type="submit">Ask Wick <span aria-hidden="true">✦</span></button></form>
+                  <div id="wick-ai-answer" class="wick-ai-answer" aria-live="polite" hidden></div>
+                </section>
+                </details><details id="case-evidence" class="case-evidence"><summary>Your repair case</summary><p id="case-identity"></p><p id="case-progress"></p><p id="case-empty">No observations yet. Describe what you notice below.</p><ul id="case-events"></ul><button class="button button-quiet" id="export-case-button" type="button">Export repair case</button><small>Model identification → observations → safety decision → recorded checks → technician handoff. Imported notes are unverified.</small></details>
+                <section class="observation-panel" aria-labelledby="observation-title">
+                  <h4 id="observation-title">What do you notice?</h4>
+                  <form id="observation-form"><label class="sr-only" for="observation-input">Describe what you notice</label><textarea id="observation-input" rows="2" maxlength="1200" required placeholder="e.g. The speed control feels stuck"></textarea><button class="button button-secondary" id="observation-submit" type="submit">Find my next step</button></form>
+                  <p id="observation-result" role="status">Describe the problem in your own words. Wick will suggest an approved check, ask a question, or tell you to stop.</p>
+                </section>
+                <section class="automation-panel" aria-labelledby="automation-title">
+                  <div class="automation-copy"><span class="automation-mark" aria-hidden="true">⟳</span><div><h4 id="automation-title">Wick’s repair checks</h4><p id="automation-status" aria-live="polite">Your model → Groq prepares a check → You confirm</p></div></div>
+                  <div class="automation-actions"><button class="button button-secondary" id="automation-start" type="button">Start with Wick</button><button class="button button-quiet" id="automation-pause" type="button" hidden>Pause</button><button class="button button-quiet" id="automation-stop" type="button" hidden>Finish for now</button></div>
+                  <small>Stop if anything seems unsafe.</small>
+                </section>
+                <details class="extra-help"><summary>Safety checklist</summary><div class="before-you-start">
+                  <div class="before-you-start-heading"><span class="before-you-start-icon">✦</span><div><strong>Before you start</strong><small>A quick safety check</small></div></div>
+                  <ol>
+                    <li><span>1</span>Stop if you see smoke, sparks, a damaged cord, or smell burning.</li>
+                    <li><span>2</span>Unplug only if it is safe; let the machine cool before routine cleaning.</li>
+                    <li><span>3</span>Check removable parts only. Never open the casing, handle wiring, or reach into blades.</li>
+                  </ol>
+                </div>
+                </details><div class="safety-banner" id="safety-banner">
+                  <span class="safety-icon">!</span>
+                  <div><strong>Safety first</strong><p>Unplug the machine and let it cool before routine cleaning. Never open the casing or handle wiring.</p></div>
+                </div>
+                <div class="diagnosis-steps" id="diagnosis-steps"></div>
+                <section class="completion-actions" id="completion-actions" hidden aria-labelledby="completion-title">
+                  <h4 id="completion-title">Checks complete</h4>
+                  <p>Save your result below, or choose what to do next.</p>
+                  <div><button class="button button-secondary" id="new-repair-button" type="button">Choose another appliance →</button><button class="button button-quiet" id="suggest-next-button" type="button">Suggest a missing appliance</button></div>
+                </section>
+                <details class="extra-help"><summary>Official manual and references</summary><div class="source-panel" id="source-panel"></div></details>
+                <div class="workflow-footer guide-footer">
+                  <button class="button button-quiet" id="back-to-symptom" type="button"><span aria-hidden="true">←</span> Change symptom</button>
+                  <button class="button button-secondary" id="export-summary-button" type="button">Download summary</button><button class="button button-primary" id="save-plan-button" type="button">Save to repair log <span aria-hidden="true">✦</span></button>
+                </div>
+                <div class="repair-finder">
+                  <div class="repair-finder-copy"><span class="repair-icon">⌁</span><div><h4>Prefer a helping hand?</h4><p>Find repair cafés and appliance technicians near you.</p></div></div>
+                  <div class="repair-search"><label class="sr-only" for="repair-location">City or postal code</label><input id="repair-location" type="text" placeholder="City or postal code"><button class="button button-secondary" id="find-repair-button" type="button">Find help <span aria-hidden="true">↗</span></button></div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="side-column">
+
+              <section class="side-card mini-log-card">
+                <div class="mini-log-heading"><div><div class="section-kicker">SAVED ON THIS DEVICE</div><h3>Repair log</h3></div><span class="log-count" id="mini-log-count">0</span></div>
+                <p id="mini-log-empty">Your saved repair guides will find a home here.</p>
+                <div class="mini-log-list" id="mini-log-list"></div>
+                <button class="text-link-button" type="button" data-screen="saved">See your repair log <span aria-hidden="true">→</span></button>
+              </section>
+              <div class="sample-disclaimer"><span>✦</span> Demo models and guides are illustrative—not manufacturer-verified. Always confirm with your exact model’s official manual.</div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view secondary-view" id="screen-saved" aria-labelledby="saved-title" hidden>
+          <div class="simple-page-header"><div class="eyebrow"><span class="eyebrow-star">✳</span> EVERY SMALL FIX COUNTS</div><h1 id="saved-title">Your repair log<span>.</span></h1><p>Saved on this device, just for you. Keep track of what you tried and what worked.</p></div>
+          <div class="case-import"><label class="button button-secondary" for="import-case-input">Import repair case</label><input id="import-case-input" type="file" accept=".json,application/json"><p>Continue a case from another device. Imported notes are unverified; approved instructions always come from this app’s catalog.</p></div><div class="saved-list" id="saved-list"></div>
+          <div class="empty-state" id="saved-empty"><div class="empty-illustration">✦</div><h2>No saved guides yet</h2><p>Complete a repair guide and save it here to keep a record of what you tried.</p><button class="button button-primary" type="button" data-screen="diagnose">Start a repair guide <span aria-hidden="true">→</span></button></div>
+        </section>
+
+        <section class="view secondary-view" id="screen-about" aria-labelledby="about-title" hidden>
+          <div class="simple-page-header"><div class="eyebrow"><span class="eyebrow-star">✳</span> THOUGHTFUL REPAIR, NO SPOOKY SURPRISES</div><h1 id="about-title">Repair should feel<br><span>less mysterious.</span></h1><p>WickWorks is a safety-first digital repair-bot guide for three small household appliance types. It is not a substitute for a qualified technician or your manufacturer’s guidance.</p></div>
+          <div class="about-grid">
+            <article class="about-card"><span class="about-number">00</span><h2>Three demo types</h2><p>Drip coffee makers, table fans, and countertop blenders. Each profile is fictional; built-in, commercial, and unlisted appliance types are out of scope.</p></article>
+            <article class="about-card"><span class="about-number">01</span><h2>Small steps first</h2><p>We start with routine, external checks. We don’t guide you through opening an appliance or working on electrical parts.</p></article>
+            <article class="about-card"><span class="about-number">02</span><h2>Sources matter</h2><p>The demo guides are illustrative workflows, not manufacturer instructions. Use the official manual for your exact model before acting.</p></article>
+            <article class="about-card"><span class="about-number">03</span><h2>A virtual repair bot</h2><p>Wick is an interactive software guide. It does not connect to, control, or physically repair appliances.</p></article>
+            <article class="about-card"><span class="about-number">05</span><h2>One repair case</h2><p>A label scan, your observations, cloud reasoning, and local safety checks come together in one case. Export it for another device or download a summary for a technician. Each decision keeps its source; imported notes remain unverified.</p></article>
+            <article class="about-card"><span class="about-number">04</span><h2>Your data stays yours</h2><p>Repair plans are stored in this browser. Label photos are processed locally and are not sent to a WickWorks server.</p></article>
+          </div>
+          <div class="about-safety"><span class="safety-icon">!</span><p><strong>Stop if something seems unsafe.</strong> Smoke, sparks, a damaged cord, burning smells, or a persistent leak are reasons to stop using the appliance and seek qualified help. Don’t touch exposed wiring or open the casing.</p></div>
+        </section>
+      </main>
+      <footer class="site-footer"><span>WickWorks <span class="footer-separator">✳</span> Make room for a second life.</span><span>Demo project · No repairs are guaranteed</span></footer>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

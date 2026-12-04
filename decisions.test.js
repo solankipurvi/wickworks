@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {getGuide} from './catalog.js';
+import {hazardDetected,validateDecision,requestDecision} from './decisions.js';
+const guide=getGuide('desk-fan','fan-no-power');
+test('hazards and stuck controls require local stop',()=>{for(const text of ['smoke appears','control feels stuck','cord is damaged','not sure it is safe'])assert.equal(hazardDetected(text),true);});
+test('only next incomplete authored step may be selected',()=>{assert.deepEqual(validateDecision({action:'continue',stepIndex:1},guide,[0]).step,guide.steps[1]);for(const raw of [{action:'continue',stepIndex:2},{action:'continue',stepIndex:-1},{action:'repair',instructions:'open it'}])assert.throws(()=>validateDecision(raw,guide,[]));});
+test('clarifications and stop text are authored, never generated',()=>{assert.throws(()=>validateDecision({action:'clarify',clarification:'invented'},guide));assert.equal(validateDecision({action:'stop',message:'open casing'},guide).message.includes('Do not'),true);});
+test('provider transient failure retries once then validates',async()=>{let calls=0;const result=await requestDecision({key:'test',profile:{},guide,observation:'dry and intact',completed:[],fetchImpl:async()=>{calls++;return calls===1?new Response('',{status:503}):Response.json({choices:[{finish_reason:'stop',message:{content:'{"action":"continue","stepIndex":0}'}}]});}});assert.equal(calls,2);assert.equal(result.stepIndex,0);});
+test('429 does not retry and exposes bounded wait',async()=>{let calls=0;await assert.rejects(requestDecision({key:'test',profile:{},guide,observation:'help',completed:[],fetchImpl:async()=>{calls++;return new Response('',{status:429,headers:{'retry-after':'9'}});}}),error=>error.status===429&&error.retryAfter===9);assert.equal(calls,1);});
+test('truncated and malformed outputs cannot become repair actions',async()=>{for(const choice of [{finish_reason:'length',message:{content:'{"action":"continue","stepIndex":0}'}},{finish_reason:'stop',message:{content:'not json'}}])await assert.rejects(requestDecision({key:'test',profile:{},guide,observation:'help',completed:[],fetchImpl:async()=>Response.json({choices:[choice]})}));});
